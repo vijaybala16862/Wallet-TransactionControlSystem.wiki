@@ -1,59 +1,46 @@
-Welcome to the Wallet-TransactionControlSystem wiki!
 # Wallet Transaction Control System
 
-This project is designed to control, validate, and process wallet-based transactions with
-rule-driven logic such as limits, token usage, GST/TCS calculation, and role-based behavior.
+This repository contains a Java-based system designed to control and process
+wallet transactions using a structured and extensible rule execution approach.
+
+The project currently focuses on **transaction flow control and validation**
+and does not include token-based, role-based, or tax calculation logic.
 
 ---
 
-## 🚀 Features
-- Wallet-based transaction processing
-- Token-based payment handling
-- Rule engine driven validations
-- GST & TCS calculation support
-- Role-based margin & charge computation
-- Modular and extensible architecture
+## 🚀 Current Features
+- Wallet transaction request handling
+- Rule-based transaction validation framework
+- Modular and extensible design
+- Clear separation of responsibilities
+- Utility helpers for transaction processing
 
 ---
 
 ## 🧱 Architecture Overview
-The system follows a layered architecture:
+The system follows a simple layered design:
 
-- Controller Layer – Entry point for transaction requests
-- Service Layer – Core business logic
-- Rule Engine – Executes transaction rules
-- Utility Layer – Common helpers & calculators
-
----
-
-## 🔐 Token-Based Transaction Flow
-1. User initiates a transaction
-2. Token eligibility is validated
-3. Token percentage is applied to transaction amount
-4. Remaining amount follows normal payment flow
-5. Rules validate limits, margins, and charges
-6. Final payable amount is calculated
+- **Controller / Entry Layer**
+  - Accepts transaction input
+- **Service Layer**
+  - Coordinates transaction processing
+- **Rule Layer**
+  - Executes validation and control rules
+- **Utility Layer**
+  - Common reusable logic
 
 ---
 
-## 📊 GST & TCS Handling
-- GST is applied only on charges
-- TCS is calculated slab-wise
-- Token amount is excluded from GST/TCS calculation
-- Configurable via rule definitions
+## ⚙️ Rule Execution Flow
+1. Transaction request is received
+2. Input data is validated
+3. Applicable rules are executed sequentially
+4. Each rule decides whether processing can continue
+5. Final transaction status is returned
 
 ---
 
-## 🛠 Technologies Used
-- Java
-- Spring Boot
-- Rule Engine (Custom)
-- BigDecimal for financial accuracy
-- GitHub for version control
-
----
-
-## 📁 Project Structure
+## 📦 Project Structure
 src/main/java
 ├── controller
 ├── service
@@ -64,24 +51,35 @@ src/main/java
 
 ---
 
-## 🧪 Sample Use Case
-- Wallet balance: ₹10,000
-- Transaction amount: ₹5,000
-- Token usage: 20%
-- Token amount applied: ₹1,000
-- Remaining ₹4,000 processed normally
-- GST/TCS applied only on applicable charges
+## 🧪 Example Scenario
+- User initiates a wallet transaction
+- System validates the transaction data
+- Control rules are applied
+- Transaction is either accepted or rejected
+- Response is returned to the caller
 
 ---
 
-## 📌 Future Enhancements
-- UI dashboard
-- Database integration
-- Audit & reporting module
-- Configurable rule UI
+## 🛠 Technologies Used
+- Java
+- Object-Oriented Design
+- Custom Rule Execution Pattern
+- BigDecimal for monetary handling
+
+---
+
+## 📌 Current Scope
+This project **does not currently implement**:
+- Token-based payments
+- Role-based pricing or margin logic
+- GST or TCS calculation
+- Database persistence
+- User interface
+
+These may be added in future versions.
 
 ---
 
 ## 👤 Maintainer
-**Govindavasan**  
+**Govindavasan R**  
 GitHub: https://github.com/vijaybala16862
